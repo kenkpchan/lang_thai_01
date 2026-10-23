@@ -3,6 +3,6 @@
   "private": true,
   "scripts": {
     "check": "node js/check-pages.js && node js/check-syllables.js",
-    "deploy": "npm run check && netlify deploy --prod"
+    "deploy": "npm run check && npx netlify-cli deploy --prod"
   }
 }
