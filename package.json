@@ -1,0 +1,8 @@
+{
+  "name": "lang-thai-01",
+  "private": true,
+  "scripts": {
+    "check": "node js/check-pages.js && node js/check-syllables.js",
+    "deploy": "npm run check && netlify deploy --prod"
+  }
+}
