@@ -4,6 +4,7 @@
   "scripts": {
     "check": "node js/check-pages.js && node js/check-syllables.js",
     "preview": "npm run check && npx --yes serve -l 3000 .",
+    "preview:mac": "bash scripts/mac-local-preview.sh",
     "deploy": "npm run check && npx netlify-cli deploy --prod"
   }
 }
