@@ -3,8 +3,8 @@ $ErrorActionPreference = "Stop"
 
 $Root = if ($env:THAI_LANG_ROOT) { $env:THAI_LANG_ROOT } else { "D:\_home\_private\_lang_thai_2" }
 $Branch = if ($env:THAI_LANG_BRANCH) { $env:THAI_LANG_BRANCH } else { "cursor/consonant-tone-matrix-cf1d" }
-$Port = if ($env:THAI_LANG_PORT) { $env:THAI_LANG_PORT } else { "3000" }
-$Url = "http://127.0.0.1:$Port/"
+$RequestedPort = if ($env:THAI_LANG_PORT) { [int]$env:THAI_LANG_PORT } else { 3000 }
+$Port = $RequestedPort
 
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
   Write-Host "Node.js is required. Install from https://nodejs.org/ then run this script again."
@@ -26,14 +26,28 @@ git pull --ff-only origin $Branch
 Write-Host "Running checks ..."
 npm run check
 
-$listeners = Get-NetTCPConnection -LocalPort $Port -ErrorAction SilentlyContinue
-if ($listeners) {
-  Write-Host "Port $Port is in use; stopping the old process ..."
-  $listeners | Select-Object -ExpandProperty OwningProcess -Unique | ForEach-Object {
-    Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue
-  }
-  Start-Sleep -Seconds 1
+function Test-PortInUse([int]$Candidate) {
+  $listeners = Get-NetTCPConnection -LocalPort $Candidate -State Listen -ErrorAction SilentlyContinue
+  return [bool]$listeners
 }
+
+if ($env:THAI_LANG_PORT) {
+  if (Test-PortInUse $Port) {
+    Write-Host "Port $Port is already in use. Set THAI_LANG_PORT to a free port and run this script again."
+    exit 1
+  }
+} else {
+  while (Test-PortInUse $Port) {
+    Write-Host "Port $Port is in use; trying the next port."
+    $Port++
+    if ($Port -gt ($RequestedPort + 20)) {
+      Write-Host "No free preview port found between $RequestedPort and $($RequestedPort + 20)."
+      exit 1
+    }
+  }
+}
+
+$Url = "http://127.0.0.1:$Port/"
 
 Write-Host ""
 Write-Host "Starting preview on this Windows computer only:"
