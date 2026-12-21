@@ -27,8 +27,9 @@ Write-Host "Running checks ..."
 npm run check
 
 function Test-PortInUse([int]$Candidate) {
-  $listeners = Get-NetTCPConnection -LocalPort $Candidate -State Listen -ErrorAction SilentlyContinue
-  return [bool]$listeners
+  $listeners = @(Get-NetTCPConnection -LocalPort $Candidate -State Listen -ErrorAction SilentlyContinue |
+    Where-Object { $_.LocalAddress -eq "127.0.0.1" -or $_.LocalAddress -eq "0.0.0.0" })
+  return $listeners.Count -gt 0
 }
 
 if ($env:THAI_LANG_PORT) {
@@ -40,8 +41,8 @@ if ($env:THAI_LANG_PORT) {
   while (Test-PortInUse $Port) {
     Write-Host "Port $Port is in use; trying the next port."
     $Port++
-    if ($Port -gt ($RequestedPort + 20)) {
-      Write-Host "No free preview port found between $RequestedPort and $($RequestedPort + 20)."
+    if ($Port -gt ($RequestedPort + 50)) {
+      Write-Host "No free preview port found between $RequestedPort and $($RequestedPort + 50)."
       exit 1
     }
   }
@@ -57,4 +58,4 @@ Write-Host "  http://127.0.0.1:$Port/matrix"
 Write-Host "Press Ctrl+C to stop."
 Write-Host ""
 
-npx --yes serve -l $Port .
+npx --yes serve -l "127.0.0.1:$Port" .
