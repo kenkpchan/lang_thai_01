@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一日廟會 · 四十四個子音圖像故事</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;640&family=Noto+Sans+TC:wght@400;600&family=Noto+Serif+TC:wght@560;700&family=Noto+Sans+Thai:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=7">
+  <style>
+    :root { --bg: #f4ead8; --ink: #2a2118; --accent: #9d3a2c; }
+    [lang="zh-Hant"] { font-family: "Noto Serif TC", "PMingLiU", "Microsoft JhengHei", serif; }
+    h1 { font-family: "Noto Serif TC", PMingLiU, serif; font-weight: 560; font-size: clamp(34px, 5vw, 52px); line-height: 1.15; margin: 8px 0; }
+    h1 em { font-family: Fraunces, Georgia, serif; font-style: normal; display: block; font-size: .48em; margin-top: 8px; }
+    .kicker { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; font-weight: 500; margin: 18px 0 0; color: var(--accent); }
+    .brief { max-width: 74ch; }
+    .map, .stage { overflow: hidden; }
+    .map img, .stage img { width: 100%; max-width: 100%; height: auto; display: block; border-radius: 18px; background: #efe2cc; }
+    .rail { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .rail button { border-radius: 999px; padding: 7px 12px; background: #fffaf3; box-shadow: inset 0 0 0 1px rgba(42,33,24,.16); }
+    .rail button[aria-pressed="true"] { background: var(--ink); color: #f6f1e7; }
+    .stage { background: #fffaf3; border-radius: 22px; padding: 16px; box-shadow: inset 0 0 0 1px rgba(42,33,24,.08); }
+    .stage h2 { font-family: "Noto Serif TC", serif; font-weight: 560; margin: 12px 0 6px; }
+    .letters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .chip { display: grid; justify-items: center; min-width: 72px; padding: 8px 8px 6px; border-radius: 14px; background: #f4ead8; }
+    .chip .pic { font-size: 28px; line-height: 1; }
+    .chip .th { font-size: 26px; line-height: 1.35; }
+    .chip .zh { font-size: 13px; color: #5c5148; }
+    .story { font-size: 20px; line-height: 1.8; margin: 8px 0 0; }
+    .controls { display: flex; gap: 8px; margin-top: 14px; }
+    .controls button { border-radius: 999px; padding: 8px 14px; background: #fff; box-shadow: inset 0 0 0 1px rgba(42,33,24,.16); }
+    .fine { color: #5c5148; max-width: 78ch; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="index.html">lang-thai-01</a>
+      <span>Story</span>
+      <nav>
+        <a href="matrix.html">Matrix</a>
+        <a href="07-picture-market.html">Picture Market</a>
+      </nav>
+    </header>
+    <p class="kicker">圖像記憶 · Picture story</p>
+    <h1>一日廟會 <em>Forty-four consonants, one walk</em></h1>
+    <div class="brief">
+      <p lang="zh-Hant">字母次序就是走路次序。每一站先看圖，再讀故事，最後用下面的圖卡把物件對回泰文字母。圖卡上的小圖，沿用你提供的字母卡圖像。</p>
+      <p>Each station is one picture. The chips under it keep the letter, the memory object, and the picture from the consonant cards. Walk the seven stations in order.</p>
+    </div>
+    <ol class="steps">
+      <li><b>1</b><span lang="zh-Hant">先看全圖，記住七個地方。</span></li>
+      <li><b>2</b><span lang="zh-Hant">一站一站看大圖，由左至右找出物件。</span></li>
+      <li><b>3</b><span lang="zh-Hant">遮住大圖，只看圖卡，把字母寫回來。</span></li>
+    </ol>
+    <figure class="map">
+      <img src="img/story/journey-map.jpg" alt="七站路線圖：雞寮、市集、戲台、河邊、碼頭、夜路、廟頂">
+    </figure>
+    <div class="rail" id="rail"></div>
+    <article class="stage" id="stage"></article>
+    <p class="fine" lang="zh-Hant">雞、蛋、魚、船，也可以在 <a href="07-picture-market.html">Picture Market</a> 再認一次。全表在 <a href="matrix.html">Matrix</a>。</p>
+    <footer class="jump">
+      <a href="index.html">Index</a>
+      <a href="01-card-box.html">01 Card Box</a>
+      <a href="02-class-board.html">02 Class Board</a>
+      <a href="03-listening-room.html">03 Listening Room</a>
+      <a href="04-sinitic-bridge.html">04 中文助攻</a>
+      <a href="05-one-morning.html">05 One Morning</a>
+      <a href="06-syllable-bench.html">06 Syllable Bench</a>
+      <a href="07-picture-market.html">07 Picture Market</a>
+      <a href="matrix.html">Matrix</a>
+      <a href="story.html" aria-current="page">Story</a>
+    </footer>
+  </div>
+  <script>
+    const stations = [
+      {
+        title: "第一站　雞寮",
+        img: "img/story/station-1.jpg",
+        alt: "雞寮：雞、蛋、樽、水牛、人、鐘、蛇",
+        story: "天未光，雞寮裡一隻雞剛生下一隻蛋。蛋滾進一隻舊樽。水牛一腳踢翻樽，旁邊那個人連忙去敲鐘。鐘聲一響，草叢裡竄出一條蛇。",
+        items: [["ก","🐓","雞"],["ข","🥚","蛋"],["ฃ","🍾","樽"],["ค","🐃","水牛"],["ฅ","🧑","人"],["ฆ","🔔","鐘"],["ง","🐍","蛇"]]
+      },
+      {
+        title: "第二站　市集",
+        img: "img/story/station-2.jpg",
+        alt: "市集：蛇、碟、鈸、象、鏈、樹、女人",
+        story: "蛇爬上一隻碟。碟邊有人打鈸。大象被鈸聲嚇到，扯斷頸上的鐵鏈，撞倒市集邊一棵樹。樹下一個女人扶住被震歪的樹枝。",
+        items: [["จ","🍽️","碟"],["ฉ","🥁","鈸"],["ช","🐘","象"],["ซ","⛓️","鏈"],["ฌ","🌳","樹"],["ญ","👩","女人"]]
+      },
+      {
+        title: "第三站　戲台",
+        img: "img/story/station-3.jpg",
+        alt: "戲台：戲帽、長矛、底座、王后、長者、沙彌",
+        story: "女人戴上戲帽，拿起趕牛的長矛，踏上石底座。台上的王后摩睺陀向一位長者點頭，旁邊小沙彌合十。",
+        items: [["ฎ","👑","戲帽"],["ฏ","🔱","長矛"],["ฐ","🏛️","底座"],["ฑ","👸","王后"],["ฒ","👴","長者"],["ณ","🙏","沙彌"]]
+      },
+      {
+        title: "第四站　河邊",
+        img: "img/story/station-4.jpg",
+        alt: "河邊：細路、龜、袋、士兵、旗、老鼠",
+        story: "散場後，一個細路蹲在河邊看龜。細路把袋交給士兵，士兵插起旗。旗杆下竄出一隻老鼠。",
+        items: [["ด","🧒","細路"],["ต","🐢","龜"],["ถ","🛍️","袋"],["ท","🪖","士兵"],["ธ","🚩","旗"],["น","🐭","老鼠"]]
+      },
+      {
+        title: "第五站　碼頭",
+        img: "img/story/station-5.jpg",
+        alt: "碼頭：葉、魚、蜂、蓋、托盤、牙、帆船、馬",
+        story: "老鼠跳上一片葉。葉下有魚。蜜蜂停在鍋蓋上。有人端來托盤，盤邊露出一顆牙。遠處帆船靠岸，馬在碼頭等候。",
+        items: [["บ","🍃","葉"],["ป","🐟","魚"],["ผ","🐝","蜂"],["ฝ","🍲","蓋"],["พ","🍱","托盤"],["ฟ","🦷","牙"],["ภ","⛵","帆船"],["ม","🐴","馬"]]
+      },
+      {
+        title: "第六站　夜路",
+        img: "img/story/station-6.jpg",
+        alt: "夜路：巨人、馬、船、馬騮、戒指",
+        story: "馬背上坐著巨人。巨人跳上小船。船上馬騮搶走一隻戒指。",
+        items: [["ย","👹","巨人"],["ร","🚣","船"],["ล","🐒","馬騮"],["ว","💍","戒指"]]
+      },
+      {
+        title: "第七站　廟頂",
+        img: "img/story/station-7.jpg",
+        alt: "廟頂：涼亭、隱士、老虎、寶箱、風箏、水盆、貓頭鷹",
+        story: "戒指被帶到涼亭。亭裡隱士看見老虎撲向寶箱。箱上飛起風箏，風箏線掉進水盆。盆邊貓頭鷹睜開眼，天就亮了。",
+        items: [["ศ","⛩️","涼亭"],["ษ","🧙","隱士"],["ส","🐯","老虎"],["ห","🧰","寶箱"],["ฬ","🪁","風箏"],["อ","🛁","水盆"],["ฮ","🦉","貓頭鷹"]]
+      }
+    ];
+    let index = 0;
+    function esc(s) {
+      return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; });
+    }
+    function render() {
+      const s = stations[index];
+      document.getElementById("rail").innerHTML = stations.map(function (st, i) {
+        return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === index) + '">' + esc(st.title) + "</button>";
+      }).join("");
+      document.querySelectorAll("#rail button").forEach(function (b) {
+        b.addEventListener("click", function () { index = Number(b.dataset.i); render(); });
+      });
+      const chips = s.items.map(function (it) {
+        return '<div class="chip"><span class="pic" aria-hidden="true">' + it[1] + '</span><span class="th" lang="th">' + it[0] + '</span><span class="zh">' + esc(it[2]) + "</span></div>";
+      }).join("");
+      document.getElementById("stage").innerHTML =
+        '<img src="' + s.img + '" alt="' + esc(s.alt) + '">' +
+        "<h2>" + esc(s.title) + "</h2>" +
+        '<div class="letters">' + chips + "</div>" +
+        '<p class="story" lang="zh-Hant">' + esc(s.story) + "</p>" +
+        '<div class="controls"><button type="button" id="prev">上一站</button><button type="button" id="next">下一站</button></div>';
+      document.getElementById("prev").addEventListener("click", function () {
+        index = (index - 1 + stations.length) % stations.length;
+        render();
+      });
+      document.getElementById("next").addEventListener("click", function () {
+        index = (index + 1) % stations.length;
+        render();
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") document.getElementById("next").click();
+      if (e.key === "ArrowLeft") document.getElementById("prev").click();
+    });
+    render();
+  </script>
+</body>
+</html>
