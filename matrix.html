@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>44 consonants × 5 tones · Thai alphabet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;640&family=Noto+Sans+TC:wght@400;600&family=Noto+Serif+TC:wght@560;700&family=Noto+Sans+Thai:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=7">
+  <style>
+    :root {
+      --bg: #f6f1e8; --ink: #211b16; --accent: #1d4e89;
+      --mid: #1e3a6e; --high: #8a4b12; --low: #1c6b45;
+      --tone-mid: #5c6770; --tone-low: #5b2d8e; --tone-falling: #a33b4a;
+      --tone-high: #a67c00; --tone-rising: #0e7c86;
+    }
+    [lang="zh-Hant"], [lang="zh-HK"] { font-family: "Noto Serif TC", "PMingLiU", "Microsoft JhengHei", serif; }
+    .wrap { width: min(1280px, calc(100% - 28px)); }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: clamp(34px, 5vw, 54px); letter-spacing: -.03em; line-height: 1.05; margin: 8px 0; }
+    h1 em { font-family: "Noto Serif TC", PMingLiU, serif; font-style: normal; font-weight: 560; display: block; font-size: .52em; margin-top: 8px; }
+    h2 { font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: 28px; margin: 28px 0 8px; }
+    .kicker { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; font-weight: 500; margin: 18px 0 0; color: var(--accent); }
+    .brief { max-width: 78ch; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+    .facts div { background: #fffaf3; border-radius: 14px; padding: 12px 14px; box-shadow: inset 0 0 0 1px rgba(33,27,22,.08); }
+    .facts strong { display: block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 500; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 12px; }
+    .toolbar button { border-radius: 999px; padding: 6px 12px; background: #fffaf3; box-shadow: inset 0 0 0 1px rgba(33,27,22,.16); }
+    .toolbar button[aria-pressed="true"] { background: var(--ink); color: #f6f1e8; }
+    .scroll { overflow: auto; background: #fffaf3; border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(33,27,22,.08); }
+    table { width: 100%; border-collapse: collapse; min-width: 860px; }
+    th, td { padding: 8px 9px; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(33,27,22,.08); }
+    th { position: sticky; top: 0; background: #efe6d6; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; font-weight: 640; z-index: 1; }
+    td.letter { font-size: 28px; line-height: 1.3; }
+    .cls { display: inline-block; border-radius: 999px; padding: 1px 8px; color: #fff; font-size: 11px; letter-spacing: .04em; }
+    .cls.mid { background: var(--mid); } .cls.high { background: var(--high); } .cls.low { background: var(--low); }
+    .roman { font-family: Fraunces, Georgia, serif; font-size: 15px; }
+    .muted { color: #6a5d52; font-size: 13px; }
+    .none { color: #8a7b6e; }
+    .cell { width: 100%; text-align: left; border-radius: 10px; padding: 6px 7px; }
+    .cell:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+    .cell.is-on { background: #fff; box-shadow: inset 0 0 0 2px var(--accent); }
+    .cell .th { display: block; font-size: 22px; line-height: 1.45; }
+    .cell .roman, .cell .muted { display: block; }
+    .empty { color: #9a8c80; font-size: 18px; }
+    .inspect { margin-top: 14px; background: #fff; border-radius: 16px; padding: 14px 16px; box-shadow: inset 0 0 0 1px rgba(33,27,22,.08); }
+    .inspect .big { font-size: 48px; line-height: 1.3; margin: 0; }
+    .say { border-radius: 999px; padding: 6px 12px; box-shadow: inset 0 0 0 1px rgba(33,27,22,.2); margin-right: 6px; }
+    .say:disabled { opacity: .45; cursor: not-allowed; }
+    .fine { color: #5c5148; max-width: 82ch; }
+    .tone-mid { color: var(--tone-mid); } .tone-low { color: var(--tone-low); }
+    .tone-falling { color: var(--tone-falling); } .tone-high { color: var(--tone-high); }
+    .tone-rising { color: var(--tone-rising); }
+    @media (max-width: 800px) { .facts { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="index.html">lang-thai-01</a>
+      <span>Matrix</span>
+      <nav>
+        <a href="02-class-board.html">Class Board</a>
+        <a href="04-sinitic-bridge.html">中文助攻</a>
+      </nav>
+    </header>
+    <p class="kicker">Reference chart · 對照表</p>
+    <h1>44 consonants × 5 tones <em lang="zh-Hant">四十四個子音，五個聲調</em></h1>
+    <div class="brief">
+      <p>Each row is one Thai consonant. Each tone column writes that consonant with the long vowel า. Romanization follows this site: <span class="roman">g bp dt kh ph</span>. Cantonese is Jyutping, and a matched word appears only when the sound is close enough to borrow.</p>
+      <p lang="zh-Hant">每一列是一個泰文字母。聲調欄用長元音 า 拼出該聲調。粵語用粵拼。有對得上的詞先寫，對不上就留空。聲調只作最近的輪廓，不要把粵語聲調套上泰語。</p>
+      <div class="facts">
+        <div><strong>Romanization</strong> Site spelling, with tone marks on the vowel: mid aa, low àa, falling âa, high áa, rising ǎa.</div>
+        <div><strong>Cantonese</strong> Jyutping 1–6. Initials can travel. Tones stay on the Thai side.</div>
+        <div><strong>Empty cells</strong> High class has no mid or high tone here. Low class has no low or rising tone here.</div>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><b>1</b><span>Read the consonant row: class, roman sound, Cantonese initial.</span></li>
+      <li><b>2</b><span>Move across the five tones. A dash means that class cannot spell that tone with this pattern.</span></li>
+      <li><b>3</b><span>Click a cell to hear the Thai syllable, and the Cantonese word when there is a match.</span></li>
+    </ol>
+
+    <h2>Five tones</h2>
+    <p class="fine">Thai tone is spelled by class, syllable shape, and mark. The Cantonese column is the nearest contour, with a sample word. It is a listening aid.</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Tone</th><th>Thai</th><th>Roman</th><th>How it is spelled</th><th>Example</th><th>Cantonese contour</th>
+          </tr>
+        </thead>
+        <tbody id="tones"></tbody>
+      </table>
+    </div>
+
+    <h2>44 consonants</h2>
+    <div class="toolbar" id="class-filter">
+      <button type="button" data-cls="all" aria-pressed="true">All 44</button>
+      <button type="button" data-cls="mid" aria-pressed="false">Mid · 9</button>
+      <button type="button" data-cls="high" aria-pressed="false">High · 11</button>
+      <button type="button" data-cls="low" aria-pressed="false">Low · 24</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Letter</th><th>Name</th><th>Class</th><th>Roman</th><th>Cantonese match</th>
+          </tr>
+        </thead>
+        <tbody id="letters"></tbody>
+      </table>
+    </div>
+    <p class="fine">ฃ and ฅ are obsolete. ด ฎ and บ are voiced, and Cantonese has no voiced stop to lend. ร is a tap. อ is a glottal catch; 亞 aa3 is only a nearby zero-initial.</p>
+
+    <h2>The matrix</h2>
+    <p class="fine">Carrier vowel า, no final consonant. A gloss means the spelling is a real word. A Cantonese word means the syllable is close in initial and vowel. Tones still differ.</p>
+    <div class="scroll">
+      <table id="matrix">
+        <thead>
+          <tr>
+            <th>Letter</th><th>Roman</th><th>Cantonese initial</th>
+            <th class="tone-mid">Mid aa</th>
+            <th class="tone-low">Low àa</th>
+            <th class="tone-falling">Falling âa</th>
+            <th class="tone-high">High áa</th>
+            <th class="tone-rising">Rising ǎa</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+    </div>
+    <aside class="inspect" id="inspect" aria-live="polite">
+      <p class="muted">Click a cell in the matrix.</p>
+    </aside>
+
+    <h2>Matched numerals</h2>
+    <p class="fine">These Thai numbers sit close to Cantonese. The tones still belong to Thai.</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Thai</th><th>Roman</th><th>Meaning</th><th>Cantonese</th></tr>
+        </thead>
+        <tbody id="numerals"></tbody>
+      </table>
+    </div>
+    <p class="fine">Jyutping tones: 1 陰平, 2 陰上, 3 陰去, 4 陽平, 5 陽上, 6 陽去. Entering tones sit inside 1, 3, and 6. The tone rule itself is on the <a href="02-class-board.html">Class Board</a>. The longer bridges and traps are on <a href="04-sinitic-bridge.html">中文助攻</a>.</p>
+    <footer class="jump">
+      <a href="index.html">Index</a>
+      <a href="01-card-box.html">01 Card Box</a>
+      <a href="02-class-board.html">02 Class Board</a>
+      <a href="03-listening-room.html">03 Listening Room</a>
+      <a href="04-sinitic-bridge.html">04 中文助攻</a>
+      <a href="05-one-morning.html">05 One Morning</a>
+      <a href="06-syllable-bench.html">06 Syllable Bench</a>
+      <a href="07-picture-market.html">07 Picture Market</a>
+      <a href="matrix.html" aria-current="page">Matrix</a>
+    </footer>
+  </div>
+  <script src="js/letters.js"></script>
+  <script src="js/thai.js"></script>
+  <script src="js/yue-bridge.js"></script>
+  <script src="js/speak.js"></script>
+  <script>
+    const letters = ThaiLetters.letters;
+    const tones = YueBridge.TONES;
+    let clsFilter = "all";
+    let current = { g: "ก", tone: "mid" };
+    let voices = { th: false, yue: false };
+
+    function esc(s) {
+      return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; });
+    }
+    function letterBy(g) { return letters.find(function (l) { return l.g === g; }); }
+    function visibleLetters() {
+      return letters.filter(function (l) { return clsFilter === "all" || l.cls === clsFilter; });
+    }
+    function cellOf(letter, toneId) {
+      const mark = YueBridge.markFor(letter.cls, toneId);
+      if (!mark) return null;
+      const built = Thai.compose(letter.g, "aa", "", mark);
+      const roman = Thai.romanize(letter.g, "aa", "", toneId);
+      const word = YueBridge.WORD[letter.g + "|" + toneId] || null;
+      return { text: built.text, roman: roman, mark: mark, word: word, tone: toneId };
+    }
+    function yueLabel(word) {
+      if (!word || !word.yue) return "";
+      return word.yue + " " + word.ping;
+    }
+    function renderTones() {
+      document.getElementById("tones").innerHTML = tones.map(function (t) {
+        return "<tr><td class=\"tone-" + t.id + "\"><strong>" + esc(t.en) + "</strong></td>" +
+          "<td lang=\"th\">" + esc(t.th) + "</td>" +
+          "<td class=\"roman\">" + esc(t.roman) + "</td>" +
+          "<td>" + esc(t.mark) + "</td>" +
+          "<td lang=\"th\">" + esc(t.example) + "</td>" +
+          "<td lang=\"zh-HK\">" + esc(t.yueWord + " " + t.yuePing) + "<div class=\"muted\">" + esc(t.yueTone) + "</div></td></tr>";
+      }).join("");
+    }
+    function renderLetters() {
+      document.getElementById("letters").innerHTML = visibleLetters().map(function (l, i) {
+        const init = YueBridge.INITIAL[l.group];
+        const match = init.word
+          ? "<span lang=\"zh-HK\">" + esc(init.word + " " + init.ping) + "</span><div class=\"muted\">" + esc(init.note) + "</div>"
+          : "<span class=\"none\">—</span><div class=\"muted\">" + esc(init.note) + "</div>";
+        const n = letters.indexOf(l) + 1;
+        return "<tr><td>" + n + "</td><td class=\"letter\" lang=\"th\">" + l.g + "</td>" +
+          "<td><span lang=\"th\">" + esc(l.name) + "</span><div class=\"roman muted\">" + esc(YueBridge.NAME_ROMAN[l.g]) + "</div></td>" +
+          "<td><span class=\"cls " + l.cls + "\">" + l.cls + "</span></td>" +
+          "<td class=\"roman\">" + esc(l.sound) + "</td>" +
+          "<td>" + match + "</td></tr>";
+      }).join("");
+    }
+    function renderMatrix() {
+      document.getElementById("matrix-body").innerHTML = visibleLetters().map(function (l) {
+        const init = YueBridge.INITIAL[l.group];
+        const initText = init.jyut ? init.jyut + " · " + init.word + " " + init.ping : "—";
+        const cells = tones.map(function (t) {
+          const cell = cellOf(l, t.id);
+          if (!cell) return "<td class=\"empty\">—</td>";
+          const on = current.g === l.g && current.tone === t.id ? " is-on" : "";
+          const gloss = cell.word ? "<span class=\"muted\">" + esc(cell.word.gloss) + "</span>" : "<span class=\"muted\">pattern</span>";
+          const yue = cell.word && cell.word.yue ? "<span class=\"muted\" lang=\"zh-HK\">" + esc(yueLabel(cell.word)) + "</span>" : "";
+          return "<td><button type=\"button\" class=\"cell" + on + "\" data-g=\"" + l.g + "\" data-tone=\"" + t.id + "\">" +
+            "<span class=\"th\" lang=\"th\">" + esc(cell.text) + "</span>" +
+            "<span class=\"roman\">" + esc(cell.roman) + "</span>" +
+            gloss + yue + "</button></td>";
+        }).join("");
+        return "<tr><td class=\"letter\" lang=\"th\">" + l.g + "<div class=\"muted\"><span class=\"cls " + l.cls + "\">" + l.cls + "</span></div></td>" +
+          "<td class=\"roman\">" + esc(l.sound) + "</td>" +
+          "<td lang=\"zh-HK\">" + esc(initText) + "</td>" + cells + "</tr>";
+      }).join("");
+      document.querySelectorAll("#matrix-body .cell").forEach(function (b) {
+        b.addEventListener("click", function () {
+          current = { g: b.dataset.g, tone: b.dataset.tone };
+          renderMatrix();
+          renderInspect();
+        });
+      });
+    }
+    function renderInspect() {
+      const l = letterBy(current.g);
+      const cell = cellOf(l, current.tone);
+      const box = document.getElementById("inspect");
+      if (!cell) {
+        box.innerHTML = "<p>This class does not spell that tone with the า pattern.</p>";
+        return;
+      }
+      const init = YueBridge.INITIAL[l.group];
+      const tone = tones.find(function (t) { return t.id === current.tone; });
+      const yue = cell.word && cell.word.yue
+        ? "<p lang=\"zh-HK\">Matched Cantonese word: " + esc(cell.word.yue + " " + cell.word.ping) + ". Borrow the syllable shape. Keep the Thai tone.</p>"
+        : "<p>No matched Cantonese word for this syllable.</p>";
+      box.innerHTML =
+        "<p class=\"big\" lang=\"th\">" + esc(cell.text) + "</p>" +
+        "<p class=\"roman\">" + esc(cell.roman) + " · " + esc(tone.en) + " " + esc(tone.th) + "</p>" +
+        "<p lang=\"th\">" + esc(l.name) + " · " + esc(l.cls) + " class · " + esc(l.sound) + "</p>" +
+        "<p>" + esc(cell.word ? cell.word.gloss : "Spelling pattern on the long vowel า.") + "</p>" +
+        "<p>" + esc(init.note) + "</p>" + yue +
+        "<p><button class=\"say\" type=\"button\" id=\"say-th\"" + (voices.th ? "" : " disabled") + ">Play Thai</button>" +
+        (cell.word && cell.word.yue ? "<button class=\"say\" type=\"button\" id=\"say-yue\"" + (voices.yue ? "" : " disabled") + ">Play Cantonese</button>" : "") +
+        "</p>";
+      const sayTh = document.getElementById("say-th");
+      if (sayTh) sayTh.addEventListener("click", function () { ThaiSpeak.speak(cell.text, "th"); });
+      const sayYue = document.getElementById("say-yue");
+      if (sayYue) sayYue.addEventListener("click", function () { ThaiSpeak.speak(cell.word.yue, "zh-HK"); });
+    }
+    function renderNumerals() {
+      document.getElementById("numerals").innerHTML = YueBridge.NUMERALS.map(function (n) {
+        return "<tr><td lang=\"th\">" + esc(n.th) + "</td><td class=\"roman\">" + esc(n.roman) + "</td><td>" +
+          esc(n.gloss) + "</td><td lang=\"zh-HK\">" + esc(n.yue + " " + n.ping) + "</td></tr>";
+      }).join("");
+    }
+    function render() {
+      renderTones();
+      renderLetters();
+      renderMatrix();
+      renderInspect();
+      renderNumerals();
+    }
+    document.querySelectorAll("#class-filter button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        clsFilter = b.dataset.cls;
+        document.querySelectorAll("#class-filter button").forEach(function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        const first = visibleLetters()[0];
+        if (first && !visibleLetters().some(function (l) { return l.g === current.g; })) {
+          current = { g: first.g, tone: YueBridge.markFor(first.cls, "mid") ? "mid" : "rising" };
+        }
+        render();
+      });
+    });
+    ThaiSpeak.whenVoices(function () {
+      voices.th = !!ThaiSpeak.pick("th");
+      voices.yue = !!ThaiSpeak.pick("zh-HK");
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>
