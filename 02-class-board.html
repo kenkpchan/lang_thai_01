@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -6,12 +6,13 @@
   <title>02 The Class Board · Thai alphabet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;640&family=Noto+Sans+Thai:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=7">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;640&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=9">
+  <script src="js/thai-font.js"></script>
   <style>
     :root { --bg: #f4f5f2; --ink: #1b1c1a; --accent: #1e3a6e; --mid: #1e3a6e; --high: #8a4b12; --low: #1c6b45; }
     h1 { font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: clamp(36px, 5vw, 56px); letter-spacing: -.03em; line-height: 1.05; margin: 8px 0; }
-    h1 em { font-family: "Noto Sans Thai", "Leelawadee UI", sans-serif; font-style: normal; font-weight: 700; }
+    h1 em { font-family: var(--thai-font); font-style: normal; font-weight: 700; }
     .kicker { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; font-weight: 500; margin: 18px 0 0; }
     .brief { max-width: 72ch; }
     .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
@@ -255,5 +256,6 @@
     ThaiSpeak.whenVoices(function () { voice = !!ThaiSpeak.pick("th"); render(); });
     render();
   </script>
+  <script src="js/site-nav.js"></script>
 </body>
 </html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>44 consonant shape map, memory shapes · Thai alphabet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;640&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=9">
+  <script src="js/thai-font.js"></script>
+  <style>
+    :root { --bg: #f4ead8; --ink: #2a2118; --accent: #9d3a2c; }
+    body { background:
+      radial-gradient(900px 420px at 0% 0%, rgba(214, 122, 48, .14), transparent 55%),
+      radial-gradient(800px 380px at 100% 8%, rgba(46, 125, 110, .10), transparent 50%),
+      var(--bg); }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 8px 0; }
+    h1 em { display: block; font-style: normal; font-family: var(--thai-font); font-size: .46em; margin-top: 8px; }
+    .kicker { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; font-weight: 500; margin: 18px 0 0; color: var(--accent); }
+    .brief { max-width: 76ch; }
+    .brief [lang="zh-Hant"] { font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; color: #5c3a32; }
+    .modes, .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .modes { margin-bottom: 0; }
+    .modes button, .filters button {
+      border-radius: 999px; padding: 7px 12px; background: #fffaf3;
+      box-shadow: inset 0 0 0 1px rgba(42,33,24,.16);
+    }
+    .modes button[aria-pressed="true"], .filters button[aria-pressed="true"] { background: var(--ink); color: #f6f1e7; }
+    .stepno { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #8a4b16; font-weight: 500; }
+    .story-link { margin: 0; font-size: 14px; line-height: 1.45; color: #5c5148; }
+    .story-link[lang="zh-Hant"] { font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    body.story-mode .mind { display: none; }
+    .mind {
+      position: relative; min-height: 640px; margin: 8px 0 28px;
+      background: #fffaf3; border-radius: 28px;
+      box-shadow: inset 0 0 0 1px rgba(42,33,24,.08); overflow: hidden;
+    }
+    .mind svg.links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hub, .node { position: absolute; transform: translate(-50%, -50%); text-align: center; z-index: 1; }
+    .hub {
+      width: 148px; height: 148px; border-radius: 999px;
+      display: grid; place-items: center; align-content: center;
+      background: #2a2118; color: #f6f1e7;
+    }
+    .hub b { font-family: Fraunces, Georgia, serif; font-size: 34px; line-height: 1; }
+    .hub span { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .node {
+      width: 132px; padding: 8px 8px 10px; border-radius: 18px;
+      background: #fff; box-shadow: inset 0 0 0 2px var(--node, #9d3a2c); cursor: pointer;
+    }
+    .node strong { display: block; font-size: 13px; }
+    .node .lets { font-family: var(--thai-font); font-size: 18px; line-height: 1.35; }
+    .node small { display: block; color: #5c5148; font-size: 11px; line-height: 1.3; }
+    .family { margin: 0 0 28px; }
+    .family-head {
+      display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: baseline;
+      padding: 12px 0 8px; border-bottom: 2px solid var(--node, #9d3a2c);
+    }
+    .family-head h2 { margin: 0; font-size: 26px; }
+    .family-head .lets { font-family: var(--thai-font); font-size: 28px; }
+    .family-head p { margin: 0; color: #5c5148; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; margin-top: 14px; }
+    .card {
+      background: #fffaf3; border-radius: 20px; padding: 14px;
+      box-shadow: inset 0 0 0 1px rgba(42,33,24,.1);
+      display: grid; gap: 10px;
+    }
+    .card.top20 { box-shadow: inset 4px 0 0 #8a4b16, inset 0 0 0 1px rgba(42,33,24,.1); }
+    .card.remain24 { box-shadow: inset 4px 0 0 #1f6b58, inset 0 0 0 1px rgba(42,33,24,.1); }
+    .relate {
+      display: grid; grid-template-columns: 64px 16px minmax(150px, 1fr) 16px 58px;
+      gap: 6px; align-items: center;
+    }
+    .pic, .shape, .glyph {
+      min-height: 148px; border-radius: 16px; background: #f4ead8;
+      display: grid; place-items: center; align-content: center; gap: 4px;
+    }
+    .pic .emoji { font-size: 34px; line-height: 1; }
+    .pic small, .shape small, .glyph small {
+      font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #6b5648;
+    }
+    .shape { background: #fff; box-shadow: inset 0 0 0 2px #c9a15a; }
+    .shape svg { width: 142px; height: 142px; }
+    .glyph .letter { font-family: var(--thai-font); font-size: 46px; line-height: 1; }
+    .arrow { text-align: center; color: #8a4b16; font-size: 18px; }
+    .name { font-family: var(--thai-font); font-size: 22px; }
+    .meta { color: #5c5148; font-size: 14px; }
+    .see { margin: 0; font-size: 15px; line-height: 1.45; }
+    .src { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #6b5648; }
+    .hear { justify-self: start; border-radius: 999px; padding: 4px 10px; background: #fff; box-shadow: inset 0 0 0 1px rgba(42,33,24,.16); }
+    .family[hidden], .card[hidden] { display: none; }
+    @media (max-width: 860px) {
+      .mind { min-height: 0; padding: 16px; }
+      .mind svg.links, .hub { display: none; }
+      .nodes-fallback { display: flex; flex-wrap: wrap; gap: 8px; }
+      .node { position: static; transform: none; width: auto; }
+      .relate { grid-template-columns: 1fr; }
+      .arrow { display: none; }
+      .pic, .glyph { min-height: 88px; }
+    }
+    @media (min-width: 861px) {
+      .nodes-fallback { display: contents; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="index.html">lang-thai-01</a>
+      <span>Shape map new</span>
+      <nav>
+        <a href="story-shape-map.html">Shape map</a>
+        <a href="story-top-20.html">Top 20</a>
+        <a href="story-remaining-24.html">Remaining 24</a>
+      </nav>
+    </header>
+    <p class="kicker">Memory shapes · 記憶形</p>
+    <h1>See the letter inside the picture <em lang="th">จำตัวอักษรจากภาพ</em></h1>
+    <div class="brief">
+      <p>Each card now walks from the story picture to a fused memory shape, then to the real letter. The memory shape keeps the actual consonant and locks the picture onto its strokes, so ข ไข่ kho khai is the letter ข with an egg sitting in the cup.</p>
+      <p lang="zh-Hant">每張卡由故事圖走到融合記憶形，再走到真字母。記憶形保留真字母，再把代表圖扣在筆畫上。例如 ข ไข่ kho khai 就是字母 ข，杯裡坐著一隻蛋。</p>
+    </div>
+    <ol class="steps">
+      <li><b>1</b><span>Look at the story picture first.</span></li>
+      <li><b>2</b><span>Read the memory shape: the real letter wearing that picture.</span></li>
+      <li><b>3</b><span>Cover the picture and keep only the letter.</span></li>
+    </ol>
+    <div class="modes" id="modes">
+      <button type="button" data-mode="family" aria-pressed="true">Shape families</button>
+      <button type="button" data-mode="story" aria-pressed="false">Story line</button>
+    </div>
+    <div class="filters" id="filters">
+      <button type="button" data-filter="all" aria-pressed="true">All 44</button>
+      <button type="button" data-filter="top20" aria-pressed="false">Top 20 pictures</button>
+      <button type="button" data-filter="remain24" aria-pressed="false">Remaining 24 pictures</button>
+    </div>
+    <section class="mind" id="mind" aria-label="Mind map of 12 consonant shape families">
+      <svg class="links" id="links" aria-hidden="true"></svg>
+      <div class="hub" id="hub"><b>44</b><span>consonants</span></div>
+      <div class="nodes-fallback" id="nodes"></div>
+    </section>
+    <div id="families"></div>
+    <footer class="jump">
+      <a href="index.html">Index</a>
+      <a href="story-top-20.html">Top 20</a>
+      <a href="story-remaining-24.html">Remaining 24</a>
+      <a href="story-shape-map.html">Shape map</a>
+      <a href="story-shape-map-new.html" aria-current="page">Shape map new</a>
+      <a href="matrix.html">Matrix</a>
+    </footer>
+  </div>
+  <script src="js/shape-map-data.js"></script>
+  <script src="js/shape-map-fused.js"></script>
+  <script src="js/hear-audio.js"></script>
+  <script src="js/hear.js"></script>
+  <script>
+    const families = SHAPE_MAP.families;
+    const cards = SHAPE_MAP.cards;
+    const fused = SHAPE_MAP_FUSED;
+    const storyLine = SHAPE_MAP.storyLine;
+    const storyOrder = SHAPE_MAP.storyOrder;
+    const storyLinks = SHAPE_MAP.storyLinks;
+    const byChar = {};
+    cards.forEach(function (card) { byChar[card.char] = card; });
+    const mind = document.getElementById("mind");
+    const nodesEl = document.getElementById("nodes");
+    const links = document.getElementById("links");
+    const familiesEl = document.getElementById("families");
+    let filter = "all";
+    let mode = "family";
+
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
+    }
+
+    function speak(text) {
+      ThaiHear.speak(text);
+    }
+
+    function placeMind() {
+      const wide = window.matchMedia("(min-width: 861px)").matches;
+      const w = mind.clientWidth;
+      const h = mind.clientHeight;
+      const cx = w / 2;
+      const cy = h / 2;
+      document.getElementById("hub").style.left = cx + "px";
+      document.getElementById("hub").style.top = cy + "px";
+      const nodes = Array.from(nodesEl.querySelectorAll(".node"));
+      if (!wide) {
+        links.innerHTML = "";
+        return;
+      }
+      const rx = Math.min(w * 0.38, 340);
+      const ry = Math.min(h * 0.38, 240);
+      let d = "";
+      nodes.forEach(function (node, i) {
+        const a = (-Math.PI / 2) + (i * Math.PI * 2 / nodes.length);
+        const x = cx + Math.cos(a) * rx;
+        const y = cy + Math.sin(a) * ry;
+        node.style.left = x + "px";
+        node.style.top = y + "px";
+        d += "M" + cx + " " + cy + " L" + x + " " + y + " ";
+      });
+      links.setAttribute("viewBox", "0 0 " + w + " " + h);
+      links.innerHTML = '<path d="' + d + '" fill="none" stroke="rgba(42,33,24,.28)" stroke-width="2"/>';
+    }
+
+    function renderMind() {
+      nodesEl.innerHTML = families.map(function (f) {
+        return '<button type="button" class="node" data-family="' + f.id + '" style="--node:' + f.color + '">' +
+          "<strong>" + esc(f.title) + "</strong>" +
+          '<span class="lets" lang="th">' + esc(f.letters) + "</span>" +
+          "<small>" + esc(f.key) + "</small></button>";
+      }).join("");
+      nodesEl.querySelectorAll(".node").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (mode !== "family") setMode("family");
+          const target = document.getElementById("family-" + btn.dataset.family);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+      placeMind();
+    }
+
+    function storyCards(storyId) {
+      return storyOrder[storyId].map(function (ch) { return byChar[ch]; });
+    }
+
+    function cardHtml(card, step) {
+      const hidden = filter !== "all" && card.story !== filter;
+      const src = card.story === "top20" ? "Top 20 river picture" : "Remaining 24 temple picture";
+      const memo = fused[card.char] || { shape: card.shape, see: card.memory };
+      const link = storyLinks[card.char];
+      const storyBits = mode === "story" && step
+        ? '<div class="stepno">Story ' + step + " / 44</div>" +
+          (link ? '<p class="story-link">' + esc(link.en) + '</p><p class="story-link" lang="zh-Hant">' + esc(link.zh) + "</p>" : "")
+        : "";
+      return '<article class="card ' + card.story + '"' + (hidden ? " hidden" : "") + ' id="card-' + card.char + '">' +
+        storyBits +
+        '<div class="relate">' +
+          '<div class="pic"><span class="emoji" aria-hidden="true">' + card.emoji + "</span><small>Picture</small></div>" +
+          '<div class="arrow" aria-hidden="true">→</div>' +
+          '<div class="shape">' + memo.shape + "<small>Memory shape</small></div>" +
+          '<div class="arrow" aria-hidden="true">→</div>' +
+          '<div class="glyph"><span class="letter" lang="th">' + card.char + "</span><small>Letter</small></div>" +
+        "</div>" +
+        '<div class="name" lang="th">' + esc(card.name) + "</div>" +
+        '<div class="meta">' + esc(card.rtgs) + " · " + esc(card.meaning) + " · " + esc(card.zh) + "</div>" +
+        '<p class="see">' + esc(memo.see) + "</p>" +
+        '<div class="src">' + src + "</div>" +
+        '<button type="button" class="hear" data-say="' + esc(card.speak) + '">Hear ' + esc(card.name) + "</button>" +
+        "</article>";
+    }
+
+    function renderFamilies() {
+      document.body.classList.toggle("story-mode", mode === "story");
+      if (mode === "story") {
+        let step = 0;
+        familiesEl.innerHTML = storyLine.map(function (line) {
+          const group = storyCards(line.id);
+          const visible = filter === "all" || filter === line.story;
+          const letters = group.map(function (c) { return c.char; }).join(" ");
+          return '<section class="family" id="story-' + line.id + '" style="--node:' + line.color + '"' + (visible ? "" : " hidden") + ">" +
+            '<div class="family-head"><h2>' + esc(line.title) + '</h2><span class="lets" lang="th">' + esc(letters) + "</span><p>" + esc(line.key) + "</p></div>" +
+            '<div class="cards">' + group.map(function (card) {
+              step += 1;
+              return cardHtml(card, step);
+            }).join("") + "</div></section>";
+        }).join("");
+        return;
+      }
+      familiesEl.innerHTML = families.map(function (f) {
+        const group = cards.filter(function (c) { return c.family === f.id; });
+        const visible = group.some(function (c) { return filter === "all" || c.story === filter; });
+        return '<section class="family" id="family-' + f.id + '" style="--node:' + f.color + '"' + (visible ? "" : " hidden") + ">" +
+          '<div class="family-head"><h2>' + esc(f.title) + '</h2><span class="lets" lang="th">' + esc(f.letters) + "</span><p>" + esc(f.key) + "</p></div>" +
+          '<div class="cards">' + group.map(function (card) { return cardHtml(card); }).join("") + "</div></section>";
+      }).join("");
+    }
+
+    function setMode(next) {
+      mode = next;
+      document.querySelectorAll("#modes button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === mode));
+      });
+      renderFamilies();
+      if (mode === "family") placeMind();
+    }
+
+    document.getElementById("modes").addEventListener("click", function (e) {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      setMode(btn.getAttribute("data-mode"));
+    });
+
+    document.getElementById("filters").addEventListener("click", function (e) {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      filter = btn.getAttribute("data-filter");
+      document.querySelectorAll("#filters button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      renderFamilies();
+    });
+
+    familiesEl.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-say]");
+      if (btn) speak(btn.getAttribute("data-say"));
+    });
+
+    renderMind();
+    renderFamilies();
+    window.addEventListener("resize", placeMind);
+  </script>
+  <script src="js/site-nav.js"></script>
+</body>
+</html>

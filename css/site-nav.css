@@ -1,0 +1,75 @@
+body.has-site-nav { padding-left: 280px; }
+.site-nav {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 120;
+  width: 280px;
+  height: 100vh;
+  overflow: auto;
+  background: #2a2118;
+  color: #f6f1e7;
+  padding: 22px 18px 28px;
+  font-family: Outfit, "Segoe UI", sans-serif;
+  box-sizing: border-box;
+}
+.site-nav *, .site-nav-btn { box-sizing: border-box; }
+.site-nav .brand { display: block; text-decoration: none; color: inherit; margin-bottom: 18px; }
+.site-nav .brand b {
+  display: block;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 26px;
+  font-weight: 560;
+  letter-spacing: -.03em;
+}
+.site-nav .brand span { display: block; margin-top: 4px; font-size: 13px; color: #d8cbb8; }
+.site-nav .brand em {
+  font-style: normal;
+  font-family: "Noto Sans Thai", "Leelawadee UI", sans-serif;
+}
+.site-nav h2 {
+  margin: 18px 0 8px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: #cbbba6;
+}
+.site-nav nav { display: grid; gap: 4px; }
+.site-nav a.item {
+  display: grid;
+  gap: 1px;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.site-nav a.item:hover,
+.site-nav a.item[aria-current="page"] { background: rgba(246, 241, 231, .1); }
+.site-nav a.item[aria-current="page"] { box-shadow: inset 3px 0 0 #e2b15a; }
+.site-nav a.item strong { font-size: 14.5px; font-weight: 500; }
+.site-nav a.item small { color: #cbbba6; font-size: 12px; }
+.site-nav-btn {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 121;
+  width: 100%;
+  text-align: left;
+  padding: 14px 18px;
+  background: #2a2118;
+  color: #f6f1e7;
+  font: 500 16px Outfit, "Segoe UI", sans-serif;
+  border: 0;
+  cursor: pointer;
+}
+body.has-site-nav .tv-login { left: 280px; }
+@media (max-width: 860px) {
+  body.has-site-nav { padding-left: 0; padding-top: 48px; }
+  .site-nav-btn { display: block; }
+  .site-nav { display: none; width: min(280px, 88vw); top: 48px; height: calc(100vh - 48px); }
+  body.nav-open .site-nav { display: block; }
+  body.has-site-nav .tv-login { left: 0; top: 48px; }
+}

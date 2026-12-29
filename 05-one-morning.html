@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -6,12 +6,13 @@
   <title>05 One Morning · Thai alphabet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;640&family=Noto+Serif+Thai:wght@560;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=7">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;640&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=9">
+  <script src="js/thai-font.js"></script>
   <style>
     :root { --bg: #f6efe6; --ink: #3c2a22; --accent: #c46b4a; }
     h1 { font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: clamp(36px, 5vw, 58px); letter-spacing: -.03em; line-height: 1.05; margin: 8px 0; }
-    h1 em { font-family: "Noto Serif Thai", "Leelawadee UI", serif; font-style: normal; }
+    h1 em { font-family: var(--thai-font); font-style: normal; }
     .kicker { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; font-weight: 500; margin: 18px 0 0; color: #a85a3c; }
     .brief { max-width: 68ch; }
     .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
@@ -26,12 +27,12 @@
     .sheet { background: #fffaf4; border-radius: 24px; padding: 22px 22px 18px; box-shadow: 0 16px 40px rgba(120, 70, 40, .08); }
     .where { margin: 0; color: #a85a3c; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
     .who { margin: 10px 0 0; font-family: Fraunces, Georgia, serif; font-size: 22px; }
-    .line { font-family: "Noto Serif Thai", "Leelawadee UI", serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.85; margin: 8px 0; }
+    .line { font-family: var(--thai-font); font-size: clamp(28px, 4vw, 40px); line-height: 1.85; margin: 8px 0; }
     .line span { display: inline-block; padding: .08em .18em .16em; border-radius: 10px; }
     .line .is-on { background: #f6d3bf; }
     .en { font-family: Fraunces, Georgia, serif; font-size: 22px; margin-top: 0; }
     .lesson { display: grid; grid-template-columns: 120px 1fr; gap: 12px; margin-top: 16px; background: #f6efe6; border-radius: 16px; padding: 12px; }
-    .lesson .glyph { font-family: "Noto Serif Thai", "Leelawadee UI", serif; font-size: 72px; line-height: 1.2; margin: 0; }
+    .lesson .glyph { font-family: var(--thai-font); font-size: 72px; line-height: 1.2; margin: 0; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .controls button { border-radius: 999px; padding: 8px 14px; background: #fff; box-shadow: inset 0 0 0 1px rgba(60,42,34,.16); }
     @media (max-width: 800px) {
@@ -157,5 +158,6 @@
     ThaiSpeak.whenVoices(function () { voice = !!ThaiSpeak.pick("th"); render(); });
     render();
   </script>
+  <script src="js/site-nav.js"></script>
 </body>
 </html>

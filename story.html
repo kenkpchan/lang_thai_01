@@ -6,8 +6,9 @@
   <title>一日廟會 · 四十四個子音圖像故事</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;640&family=Noto+Sans+TC:wght@400;600&family=Noto+Serif+TC:wght@560;700&family=Noto+Sans+Thai:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=7">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;640&family=Noto+Sans+TC:wght@400;600&family=Noto+Serif+TC:wght@560;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=9">
+  <script src="js/thai-font.js"></script>
   <style>
     :root { --bg: #f4ead8; --ink: #2a2118; --accent: #9d3a2c; }
     [lang="zh-Hant"] { font-family: "Noto Serif TC", "PMingLiU", "Microsoft JhengHei", serif; }
@@ -64,6 +65,7 @@
       <span>Story</span>
       <nav>
         <a href="matrix.html">Matrix</a>
+        <a href="story-shape-map.html">Shape map</a>
         <a href="07-picture-market.html">Picture Market</a>
       </nav>
     </header>
@@ -110,6 +112,8 @@
     </footer>
   </div>
   <script src="js/consonant-cards.js"></script>
+  <script src="js/hear-audio.js"></script>
+  <script src="js/hear.js"></script>
   <script>
     const stations = [
       {
@@ -241,14 +245,11 @@
     });
     document.getElementById("deck").addEventListener("click", function (e) {
       const b = e.target.closest("[data-say]");
-      if (!b || !window.speechSynthesis) return;
-      const u = new SpeechSynthesisUtterance(b.getAttribute("data-say"));
-      u.lang = "th-TH";
-      u.rate = 0.85;
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(u);
+      if (!b) return;
+      ThaiHear.speak(b.getAttribute("data-say"));
     });
     renderDeck();
   </script>
+  <script src="js/site-nav.js"></script>
 </body>
 </html>
