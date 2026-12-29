@@ -97,6 +97,7 @@
   </div>
   <script src="js/letters.js"></script>
   <script src="js/thai.js"></script>
+  <script src="js/tone-staff.js"></script>
   <script src="js/speak.js"></script>
   <script>
     const glyphList = ["ก", "ข", "ค", "ง", "จ", "ฉ", "ช", "ซ", "ด", "ต", "ถ", "ท", "น", "บ", "ป", "ผ", "พ", "ฝ", "ฟ", "ม", "ย", "ร", "ล", "ว", "ส", "ห", "อ"];
@@ -206,7 +207,9 @@
         seat("final", judged.final || "");
       document.getElementById("written").textContent = judged.text;
       const tone = judged.tone ? Thai.TONE_NAME[judged.tone] : null;
-      document.getElementById("verdict").textContent = tone ? tone.en + " · " + tone.th : "Not a standard spelling";
+      document.getElementById("verdict").innerHTML = tone
+        ? '<div class="stage-staff">' + ToneStaff.tag(judged.tone, 112, 50) + '</div><span lang="th">' + tone.th + "</span>"
+        : "Not a standard spelling";
       const cls = { mid: "mid class", high: "high class", low: "low class" }[letter.cls];
       const markLine = {
         none: "There is no tone mark.",

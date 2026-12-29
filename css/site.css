@@ -36,6 +36,14 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "Thai Text";
+  src: local("Leelawadee UI"), local("Leelawadee"), url("../fonts/NotoSansThai-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  unicode-range: U+0E00-0E7F;
+}
 :root {
   --thai-font: Sarabun, "Leelawadee UI", "Noto Sans Thai", sans-serif;
 }
